@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .register-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .register-header h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .register-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .register-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .register-form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .register-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .register-form input:focus {
+            border-color: #4a90e2;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+        
+        .register-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .register-form button:hover {
+            background-color: #3a7bc8;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: #4a90e2;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+        
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 20px;
+                box-shadow: none;
+            }
+            
+            body {
+                background-color: white;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body background="4.jpg">
+    <div class="register-container">
+        <div class="register-header">
+            <h1>创建账户</h1>
+            <p>填写以下信息完成注册</p>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            注册成功！正在跳转到登录页面...
+        </div>
+        
+        <form class="register-form" id="registerForm">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" placeholder="请输入用户名" required>
+                <div class="error-message" id="usernameError">用户名至少需要3个字符</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">电子邮箱</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+                <div class="error-message" id="emailError">请输入有效的电子邮箱地址</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="至少6个字符" required>
+                <div class="error-message" id="passwordError">密码至少需要6个字符</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">确认密码</label>
+                <input type="password" id="confirmPassword" placeholder="再次输入密码" required>
+                <div class="error-message" id="confirmPasswordError">两次输入的密码不一致</div>
+            </div>
+            
+            <button type="submit">注册</button>
+        </form>
+        
+        <div class="login-link">
+            已有账户？ <a href="#">立即登录</a>
+        </div>
+    </div>
+
+    <script>
+        // 获取表单和元素
+        const registerForm = document.getElementById('registerForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        // 验证表单函数
+        function validateForm() {
+            let isValid = true;
+            
+            // 验证用户名
+            const username = document.getElementById('username').value.trim();
+            const usernameError = document.getElementById('usernameError');
+            if (username.length < 3) {
+                usernameError.style.display = 'block';
+                isValid = false;
+            } else {
+                usernameError.style.display = 'none';
+            }
+            
+            // 验证邮箱
+            const email = document.getElementById('email').value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+            
+            // 验证密码
+            const password = document.getElementById('password').value;
+            const passwordError = document.getElementById('passwordError');
+            if (password.length < 6) {
+                passwordError.style.display = 'block';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+            
+            // 验证确认密码
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            if (confirmPassword !== password) {
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            } else {
+                confirmPasswordError.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+        
+        // 处理表单提交
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // 显示成功消息
+                successMessage.style.display = 'block';
+                
+                // 在实际应用中，这里会发送数据到服务器
+                console.log('注册信息：', {
+                    username: document.getElementById('username').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                });
+                
+                // 3秒后重置表单
+                setTimeout(() => {
+                    registerForm.reset();
+                    successMessage.style.display = 'none';
+                    
+                    // 在实际应用中，这里可能会跳转到登录页面
+                    // window.location.href = 'login.html';
+                }, 3000);
+            }
+        });
+        
+        // 实时验证输入（当用户离开输入框时验证）
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('blur', function() {
+                // 触发对应字段的验证
+                if (this.id === 'username') {
+                    const value = this.value.trim();
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    
+                    if (value.length < 3) {
+                        errorElement.style.display = 'block';
+                    } else {
+                        errorElement.style.display = 'none';
+                    }
+                }
+                
+                if (this.id === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    
+                    if (!emailRegex.test(this.value.trim())) {
+                        errorElement.style.display = 'block';
+                    } else {
+                        errorElement.style.display = 'none';
+                    }
+                }
+                
+                if (this.id === 'password') {
+                    const value = this.value;
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    
+                    if (value.length < 6) {
+                        errorElement.style.display = 'block';
+                    } else {
+                        errorElement.style.display = 'none';
+                    }
+                }
+                
+                if (this.id === 'confirmPassword') {
+                    const password = document.getElementById('password').value;
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    
+                    if (this.value !== password) {
+                        errorElement.style.display = 'block';
+                    } else {
+                        errorElement.style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

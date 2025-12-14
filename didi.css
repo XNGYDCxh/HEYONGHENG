@@ -1,0 +1,49 @@
+.a{
+	width: 100%;
+	height:600px;
+	font-family: 宋体;
+	color: purple;
+
+	}
+.b{
+	width: 50%;
+	height:400px;
+	float:left;
+}
+.b img{
+width: 400px;
+height: 300px;
+
+}
+.c{
+	font-family: 宋体;
+	
+}
+.e{
+	width: 60%;
+	height: 400px;
+	float: left;
+}
+.e img{
+	width: 50%;
+	height: 200px;
+}
+.f{
+	width: 40%;
+	height: 400px;
+	float: left;
+	
+}
+.f img{
+	width: 300px;
+	height: 300px;
+}
+.g{
+	width: 100%;
+	height: 400px;
+	float: left;
+}
+.g img{
+	width: 100%;
+	height: 300px;
+}
